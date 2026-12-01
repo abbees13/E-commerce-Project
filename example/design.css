@@ -39,6 +39,48 @@ body,
     flex-wrap: wrap;
     flex-direction: row;
 }
+.filters{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    margin: 5rem auto;
+    width: 90%;
+
+}
+.all-btn {
+    background-color: #eeff00;
+    border: 1px solid #ff07b4;
+    text-align: center;
+    height: 5rem;
+    padding: 0 3rem;
+    border-radius: 1.5rem;
+    font-size: 3rem;
+    cursor: pointer;
+    transition: all 0.5s;
+}
+.art-btn {
+    background-color: #eeff00;
+    border: 1px solid #ff07b4;
+    text-align: center;
+    height: 5rem;
+    padding: 0 3rem;
+    border-radius: 1.5rem;
+    font-size: 3rem;
+    cursor: pointer;
+    transition: all 0.5s;
+    
+}
+.plush-btn {
+    background-color: #eeff00;
+    border: 1px solid #ff07b4;
+    text-align: center;
+    height: 5rem;
+    padding: 0 3rem;
+    border-radius: 1.5rem;
+    font-size: 3rem;
+    cursor: pointer;
+    transition: all 0.5s;
+}
 .card{
     display: flex;
     flex-direction: column;
@@ -70,7 +112,7 @@ body,
     justify-content: center;
     padding: 2rem;
 }
-.cart-btn{
+.addcart-btn{
     background-color: #eeff00;
     border: 1px solid #ff07b4;
     text-align: center;

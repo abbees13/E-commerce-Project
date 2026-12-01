@@ -209,19 +209,19 @@ function inject(blindbox) {
     const container = document.querySelector(".container");
     container.insertAdjacentHTML(
       "beforeend",
-      ` <div class = "card" data-item="${blindbox.series}">
+      ` <div class = "card" data-item="${blindbox.series}" data-category="${blindbox.type}">
         <img src = ${blindbox.img}
         alt = "${blindbox.figurename} ~ ${blindbox.series} figure"/>
         <h2 class = "card-header"> ${blindbox.figurename} ~ ${blindbox.series}</h2>
         <p> $${blindbox.price} </p>
-        <button id = "btn" class="cart-btn">Add to Cart</button>
+        <button class="addcart-btn">Add to Cart</button>
       </div>`,
     );
   });
 }
 inject(blindbox);
 
-const buttons = document.querySelectorAll(".cart-btn");
+const buttons = document.querySelectorAll(".addcart-btn");
 buttons.forEach((button) =>
   button.addEventListener("click", function (event) {
     let x = event.target.closest(".card").getAttribute("data-item");
@@ -242,6 +242,13 @@ function insertItem(item) {
   );
 }
 
+const removeitem = document.querySelectorAll(".remove-btn");
+removeitem.forEach((item) =>
+  item.addEventListener("click", function (action) {
+    let y = action.target.closet(".card").getAttribute("data-item");
+  }),
+);
+
 const popcart = document.querySelector("#shop");
 popcart.addEventListener("click", function () {
   popCart();
@@ -254,7 +261,34 @@ function popCart() {
   }
 }
 
-let total = 0;
+const filterbtn = document.querySelectorAll(".filters");
+filterbtn.forEach((fill) =>
+  fill.addEventListener("click", function (category) {
+    let cardCat = category.target
+      .closest(".card")
+      .getAttribute("data-category");
+    if (category === cardCat || category === "all") {
+      card.style.display = "";
+    } else {
+      card.style.display = "none";
+    }
+  }),
+);
+
+/* function filterByCat(category) {
+  document.querySelectorAll(".card").forEach((card) => {
+    let cardCat = card.getAttribute("data-category");
+    if (category === cardCat || category === "all") {
+      card.style.display = "";
+    } else {
+      card.style.display = "none";
+    }
+  });
+}
+filterByCat("all"); */
+
+/* let total = 0;
 function addTotal() {
   let total = 0;
 }
+ */
