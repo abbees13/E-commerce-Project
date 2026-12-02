@@ -228,6 +228,16 @@ buttons.forEach((button) =>
     const result = blindbox.find((box) => `${box.series}` === x);
     insertItem(result);
     shoppingcart.push(result);
+
+    const removeitem = document.querySelectorAll(".remove-btn");
+    removeitem.forEach((item) =>
+      item.addEventListener("click", function (event) {
+        let y = event.target.closest(".item").getAttribute("data-item");
+        const z = shoppingcart.find((box) => `${box.series}` === y);
+        console.log(z);
+        // shoppingcart.splice(0, 1, z);
+      }),
+    );
   }),
 );
 
@@ -235,19 +245,12 @@ const cart = document.querySelector(".cart");
 function insertItem(item) {
   cart.insertAdjacentHTML(
     "beforeend",
-    `<div class = "item"> 
+    `<div class = "item" data-item="${item.series}"> 
             <h2>${item.figurename} ~ ${item.series}</h2>
            <p>${item.price} |</p> <button class = "remove-btn">-</button>
         </div>`,
   );
 }
-
-const removeitem = document.querySelectorAll(".remove-btn");
-removeitem.forEach((item) =>
-  item.addEventListener("click", function (action) {
-    let y = action.target.closet(".card").getAttribute("data-item");
-  }),
-);
 
 const popcart = document.querySelector("#shop");
 popcart.addEventListener("click", function () {
@@ -261,7 +264,7 @@ function popCart() {
   }
 }
 
-const filterbtn = document.querySelectorAll(".filters");
+/* const filterbtn = document.querySelectorAll(".filters");
 filterbtn.forEach((fill) =>
   fill.addEventListener("click", function (category) {
     let cardCat = category.target
@@ -273,7 +276,7 @@ filterbtn.forEach((fill) =>
       card.style.display = "none";
     }
   }),
-);
+); */
 
 /* function filterByCat(category) {
   document.querySelectorAll(".card").forEach((card) => {
