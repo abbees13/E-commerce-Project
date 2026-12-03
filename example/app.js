@@ -226,26 +226,26 @@ buttons.forEach((button) =>
   button.addEventListener("click", function (event) {
     let x = event.target.closest(".card").getAttribute("data-item");
     const result = blindbox.find((box) => `${box.series}` === x);
-    insertItem(result);
     shoppingcart.push(result);
+    let index = shoppingcart.length - 1;
+    insertItem(index, result);
 
     const removeitem = document.querySelectorAll(".remove-btn");
     removeitem.forEach((item) =>
       item.addEventListener("click", function (event) {
         let y = event.target.closest(".item").getAttribute("data-item");
-        const z = shoppingcart.find((box) => `${box.series}` === y);
-        console.log(z);
-        // shoppingcart.splice(0, 1, z);
+        console.log(shoppingcart[y]);
+        //shoppingcart.splice(y, 1);
       }),
     );
   }),
 );
 
 const cart = document.querySelector(".cart");
-function insertItem(item) {
+function insertItem(index, item) {
   cart.insertAdjacentHTML(
     "beforeend",
-    `<div class = "item" data-item="${item.series}"> 
+    `<div class = "item" data-item="${index}"> 
             <h2>${item.figurename} ~ ${item.series}</h2>
            <p>${item.price} |</p> <button class = "remove-btn">-</button>
         </div>`,
