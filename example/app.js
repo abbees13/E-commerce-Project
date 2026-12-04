@@ -230,14 +230,22 @@ buttons.forEach((button) =>
     let index = shoppingcart.length - 1;
     insertItem(index, result);
 
-    const removeitem = document.querySelectorAll(".remove-btn");
-    removeitem.forEach((item) =>
-      item.addEventListener("click", function (event) {
-        let y = event.target.closest(".item").getAttribute("data-item");
-        console.log(shoppingcart[y]);
-        //shoppingcart.splice(y, 1);
-      }),
-    );
+    const removeitem = Array.from(document.getElementsByClassName("item"))
+      .filter((div) => div.getAttribute("data-item") == index)[0]
+      .querySelector(".remove-btn");
+    //console.log(removeitem);
+    removeitem.addEventListener("click", function (event) {
+      let y = event.target.closest(".item").getAttribute("data-item");
+      console.log(y);
+      //------------------------------------------ rmeove funcitonpls?
+      for (let i = 0; i < shoppingcart.length; i++) {
+        if (shoppingcart[i].index === y) {
+          shoppingcart.splice(i, 1);
+          return;
+        }
+      }
+      //--------------------------------------------
+    });
   }),
 );
 
