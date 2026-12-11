@@ -221,36 +221,27 @@ function inject(blindbox) {
 }
 inject(blindbox);
 
-const buttons = document.querySelectorAll(".addcart-btn");
+const buttons = document.querySelectorAll(".addcart-btn"); //add
 buttons.forEach((button) =>
   button.addEventListener("click", function (event) {
     let x = event.target.closest(".card").getAttribute("data-item");
     const result = blindbox.find((box) => `${box.series}` === x);
     shoppingcart.push(result);
-    let index = shoppingcart.length - 1;
+    let index = shoppingcart.length - 1; //data-item
     insertItem(index, result);
+    totalOfCart(shoppingcart);
+  }));
+    
+const cart = document.querySelector(".cart"); //remove
+cart.addEventListener("click", function (event){
+  let x = event.target.closest(".item").getAttribute("data-item") 
+    shoppingcart.splice(x, 1);
+    element.remove();
 
-    const removeitem = Array.from(document.getElementsByClassName("item"))
-      .filter((div) => div.getAttribute("data-item") == index)[0]
-      .querySelector(".remove-btn");
-    //console.log(removeitem);
-    removeitem.addEventListener("click", function (event) {
-      let y = event.target.closest(".item").getAttribute("data-item");
-      console.log(y);
-      //------------------------------------------ rmeove funcitonpls?
-      for (let i = 0; i < shoppingcart.length; i++) {
-        if (shoppingcart[i].index === y) {
-          shoppingcart.splice(i, 1);
-          return;
-        }
-      }
-      //--------------------------------------------
-    });
-  }),
-);
+  console.log(shoppingcart);
+})
 
-const cart = document.querySelector(".cart");
-function insertItem(index, item) {
+function insertItem(index, item) { //cart item
   cart.insertAdjacentHTML(
     "beforeend",
     `<div class = "item" data-item="${index}"> 
@@ -260,7 +251,19 @@ function insertItem(index, item) {
   );
 }
 
-const popcart = document.querySelector("#shop");
+  const totalAmount = document.querySelector(".total"); //total
+  let total = 0;
+function totalOfCart(cart){
+  for (let i = 0; i < cart.length; i++){
+    total += cart[i].price;
+    console.log(total);
+   return;
+  }
+  totalAmount.insertAdjacentHTML("beforeend", `<p>Total: $${total}</p>`) //why tf is it not placing the damn html into the div wtf
+}
+
+
+const popcart = document.querySelector("#shop"); //hide and show cart
 popcart.addEventListener("click", function () {
   popCart();
 });
@@ -271,21 +274,25 @@ function popCart() {
     cart.style.display = "none";
   }
 }
-
-/* const filterbtn = document.querySelectorAll(".filters");
+//im just confused here now ; filter portion
+//----------------------------------------------
+const filterbtn = document.querySelectorAll(".filters"); //filter items
 filterbtn.forEach((fill) =>
   fill.addEventListener("click", function (category) {
     let cardCat = category.target
-      .closest(".card")
-      .getAttribute("data-category");
-    if (category === cardCat || category === "all") {
-      card.style.display = "";
-    } else {
-      card.style.display = "none";
+      .closest(".filters")
+      .getAttribute("data-category"); //this is giving a null console??? cannot read null while getting attribute
+      console.log(cardCat); //reading null instead of the button identity?
+      const filtered = shoppingcart.filter((cart) => cart.type === cardCat);
+    if (category === filtered || category === "all") { //card not defined?
+      item.style.display = "";
+    } else { //error reading card here help wtf
+      item.style.display = "none"; //item not defined
     }
   }),
-); */
+); 
 
+// what does card represent in this portioN? it is the function variable but idk why im getting an error cause it cant read the ".card"
 /* function filterByCat(category) {
   document.querySelectorAll(".card").forEach((card) => {
     let cardCat = card.getAttribute("data-category");
@@ -296,10 +303,4 @@ filterbtn.forEach((fill) =>
     }
   });
 }
-filterByCat("all"); */
-
-/* let total = 0;
-function addTotal() {
-  let total = 0;
-}
- */
+//filterByCat("all");  */
