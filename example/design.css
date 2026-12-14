@@ -50,32 +50,8 @@ body,
     margin: 5rem auto;
     width: 90%;
 }
-.all-btn {
+.fill-btn {
     background-color: #eeff00;
-    border: 1px solid #ff07b4;
-    text-align: center;
-    height: 5rem;
-    padding: 0 3rem;
-    border-radius: 1.5rem;
-    font-size: 3rem;
-    cursor: pointer;
-    transition: all 0.5s;
-}
-.art-btn {
-    background-color: #eeff00;
-    border: 1px solid #ff07b4;
-    text-align: center;
-    height: 5rem;
-    padding: 0 3rem;
-    border-radius: 1.5rem;
-    font-size: 3rem;
-    cursor: pointer;
-    transition: all 0.5s;
-    
-}
-.plush-btn {
-    background-color: #eeff00;
-    border: 1px solid #ff07b4;
     text-align: center;
     height: 5rem;
     padding: 0 3rem;
@@ -120,7 +96,6 @@ body,
 }
 .addcart-btn{
     background-color: #eeff00;
-    border: 1px solid #ff07b4;
     text-align: center;
     height: 5rem;
     padding: 0 3rem;
@@ -144,12 +119,10 @@ body,
     text-align: center;
     background-color: transparent;
 }
-.itemb {
-    padding: 2rem;
-    margin: 4rem;
-    width: 85%;
-    background-color: rgb(68, 0, 255);
-    flex-direction: column; 
+.cart p{
+    background-color: transparent;
+    font-size: 5rem;
+    text-align: center;
 }
 .shop-btn{
     height: 5rem;
@@ -178,13 +151,14 @@ body,
     align-items: right;
     font-size: 3rem;
     padding: 1rem;
+    background-color: transparent;
 }
 .item p{
     text-align: left;
     align-items: right;
     font-size: 3rem;
-    padding-left: 100rem;
     padding-top: 1rem;
+    background-color: transparent;
 }
 .remove-btn{
     height: 2rem;
@@ -203,4 +177,5 @@ body,
 .total h2{
     justify-content: right;
     align-items: right;
+    background-color: transparent;
 }

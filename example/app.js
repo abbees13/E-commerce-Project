@@ -234,9 +234,9 @@ buttons.forEach((button) =>
     
 const cart = document.querySelector(".cart"); //remove
 cart.addEventListener("click", function (event){
-  let x = event.target.closest(".item").getAttribute("data-item") 
+  let x = event.target.closest(".item").getAttribute("data-item") //get attribute
     shoppingcart.splice(x, 1);
-    element.remove();
+    element.remove(x); //confused how to use this, x gives error of element
 
   console.log(shoppingcart);
 })
@@ -256,10 +256,12 @@ function insertItem(index, item) { //cart item
 function totalOfCart(cart){
   for (let i = 0; i < cart.length; i++){
     total += cart[i].price;
-    console.log(total);
-   return;
+    Math.round((total*100)/100);
+    //total.toFixed(2);
+    console.log(total); //none of the rounding is working
+   return; 
   }
-  totalAmount.insertAdjacentHTML("beforeend", `<p>Total: $${total}</p>`) //why tf is it not placing the damn html into the div wtf
+  document.getElementById("totalp").textcontent = "Total: $`${total}`"; //not pushing to the existing html
 }
 
 
@@ -276,31 +278,21 @@ function popCart() {
 }
 //im just confused here now ; filter portion
 //----------------------------------------------
-const filterbtn = document.querySelectorAll(".filters"); //filter items
+const filterbtn = document.querySelectorAll(".fill-btn"); //filter items
 filterbtn.forEach((fill) =>
   fill.addEventListener("click", function (category) {
     let cardCat = category.target
       .closest(".filters")
       .getAttribute("data-category"); //this is giving a null console??? cannot read null while getting attribute
       console.log(cardCat); //reading null instead of the button identity?
+     
       const filtered = shoppingcart.filter((cart) => cart.type === cardCat);
     if (category === filtered || category === "all") { //card not defined?
-      item.style.display = "";
+      card.style.display = "";
     } else { //error reading card here help wtf
-      item.style.display = "none"; //item not defined
+      card.style.display = "none"; //cant set display
     }
   }),
 ); 
 
-// what does card represent in this portioN? it is the function variable but idk why im getting an error cause it cant read the ".card"
-/* function filterByCat(category) {
-  document.querySelectorAll(".card").forEach((card) => {
-    let cardCat = card.getAttribute("data-category");
-    if (category === cardCat || category === "all") {
-      card.style.display = "";
-    } else {
-      card.style.display = "none";
-    }
-  });
-}
-//filterByCat("all");  */
+//issues : remvoe, total, filter

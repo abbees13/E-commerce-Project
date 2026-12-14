@@ -15,9 +15,9 @@
 
     <div class="container">
       <div class="filters">
-        <button class="all-btn">Alls</button>
-        <button class="art-btn">Art Figure</button>
-        <button class="plush-btn">Plush Pendant</button>
+        <button class="fill-btn" data-item="All" >Alls</button>
+        <button class="fill-btn" data-item="Art">Art Figure</button>
+        <button class="fill-btn" data-item="Plush">Plush Pendant</button>
       </div>
       <!-- <div class = "card" data-item="${blindbox.name} ~ ${blindbox.series}">
                 <img src = ""
@@ -32,6 +32,7 @@
       <button id="shop" class="shop-btn">Shopping Cart</button>
       <div class="cart">
         <h2>Shopping Cart</h2>
+        <p id="totalp"> Total: $0</p>
         <!-- <div class = "item"> 
           <p>${blindbox.name} ~ ${blindbox.series} | ${blindbox.price}</p>
          <p>total</p> 
