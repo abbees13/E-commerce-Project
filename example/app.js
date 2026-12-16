@@ -24,42 +24,42 @@ const blindbox = [
     figurename: "SKULLPANDA",
     series: "You Found Me!",
     price: 29.99,
-    type: "Plush Pendants",
+    type: "Plush Pendant",
     img: "./img/found.avif",
   },
   {
     figurename: "SKULLPANDA",
     series: "L'impressionnisme",
     price: 29.99,
-    type: "Plush Pendants",
+    type: "Plush Pendant",
     img: "./img/l'impressionisme.avif",
   },
   {
     figurename: "SKULLPANDA",
     series: "My Little Pony",
     price: 36.99,
-    type: "Plush Pendants",
+    type: "Plush Pendant",
     img: "./img/pony.avif",
   },
   {
     figurename: "Hirono",
     series: "Tamed Wildgrass",
     price: 19.99,
-    type: "Art Figures",
+    type: "Art Figure",
     img: "./img/tamed.avif",
   },
   {
     figurename: "Hirono",
     series: "Echo",
     price: 19.99,
-    type: "Art Figures",
+    type: "Art Figure",
     img: "./img/echo.avif",
   },
   {
     figurename: "Hirono",
     series: "The Other One",
     price: 19.99,
-    type: "Art Figures",
+    type: "Art Figure",
     img: "./img/other.avif",
   },
   {
@@ -204,12 +204,21 @@ const blindbox = [
 ];
 const shoppingcart = [];
 
+function getNormalisedCategory(type){
+  const normalised = type.toLowerCase();
+  if(normalised.startsWith("art")) {return "art";}
+  if(normalised.startsWith("plush")) {return "plush"}
+  return normalised;
+}
+
 function inject(blindbox) {
+  const container = document.querySelector(".container");
   blindbox.forEach((blindbox) => {
-    const container = document.querySelector(".container");
+    const category = getNormalisedCategory(blindbox.type);
+
     container.insertAdjacentHTML(
       "beforeend",
-      ` <div class = "card" data-item="${blindbox.series}" data-category="${blindbox.type}">
+      ` <div class = "card" data-item="${blindbox.series}" data-category="${category}">
         <img src = ${blindbox.img}
         alt = "${blindbox.figurename} ~ ${blindbox.series} figure"/>
         <h2 class = "card-header"> ${blindbox.figurename} ~ ${blindbox.series}</h2>
@@ -234,11 +243,22 @@ buttons.forEach((button) =>
     
 const cart = document.querySelector(".cart"); //remove
 cart.addEventListener("click", function (event){
-  let x = event.target.closest(".item").getAttribute("data-item") //get attribute
-    shoppingcart.splice(x, 1);
-    element.remove(x); //confused how to use this, x gives error of element
-
-  console.log(shoppingcart);
+  const removebutton = event.target.closest(".remove-btn")
+    if(!removebutton){return;}
+  const itemEl = removebutton.closest(".item")
+    if(!itemEl){return;}
+  const indexEl = Number(itemEl.getAttribute("data-item"));
+    if(Number.isNaN(indexEl) || indexEl < 0 || indexEl >= shoppingcart.length) {return;}
+    shoppingcart.splice(indexEl, 1);
+   renderCart();
+   
+function renderCart() {
+  cart.querySelectorAll(".item").forEach((el) => el.remove());
+  shoppingcart.forEach((item, index) => {
+    insertItem(index, item);
+  });
+  totalOfCart(shoppingcart);
+}
 })
 
 function insertItem(index, item) { //cart item
@@ -251,17 +271,17 @@ function insertItem(index, item) { //cart item
   );
 }
 
-  const totalAmount = document.querySelector(".total"); //total
-  let total = 0;
+  const totalAmount = document.querySelector("#totalp"); //total
 function totalOfCart(cart){
+  let total = 0;
   for (let i = 0; i < cart.length; i++){
     total += cart[i].price;
-    Math.round((total*100)/100);
-    //total.toFixed(2);
-    console.log(total); //none of the rounding is working
-   return; 
   }
-  document.getElementById("totalp").textcontent = "Total: $`${total}`"; //not pushing to the existing html
+    const roundedTotal = (Math.round(total*100)/100).toFixed(2);
+  if (totalAmount) {
+    totalAmount.textContent = `Total: $${roundedTotal}`;
+   }
+  return Number(roundedTotal);
 }
 
 
@@ -279,20 +299,19 @@ function popCart() {
 //im just confused here now ; filter portion
 //----------------------------------------------
 const filterbtn = document.querySelectorAll(".fill-btn"); //filter items
-filterbtn.forEach((fill) =>
-  fill.addEventListener("click", function (category) {
-    let cardCat = category.target
-      .closest(".filters")
-      .getAttribute("data-category"); //this is giving a null console??? cannot read null while getting attribute
-      console.log(cardCat); //reading null instead of the button identity?
-     
-      const filtered = shoppingcart.filter((cart) => cart.type === cardCat);
-    if (category === filtered || category === "all") { //card not defined?
-      card.style.display = "";
-    } else { //error reading card here help wtf
-      card.style.display = "none"; //cant set display
-    }
-  }),
+filterbtn.forEach((button) =>
+  button.addEventListener("click", function (event) {
+   // const clickedBtn = event.currentTarget;
+    const selectFilter = event.currentTarget.getAttribute("data-filter");
+    const cards = document.querySelectorAll(".container .card")
+    console.log("selectFilter:", selectFilter);
+      cards.forEach((card) => {
+        const cardCat = card.getAttribute("data-item");
+    console.log("card:", card.getAttribute("data-item"), "category:", cardCat)
+        const shouldShow = selectFilter === "all" || cardCat === selectFilter;
+        card.style.display = shouldShow ? "" : "none";
+      });
+  })
 ); 
 
 //issues : remvoe, total, filter
