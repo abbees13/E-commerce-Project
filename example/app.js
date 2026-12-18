@@ -204,10 +204,14 @@ const blindbox = [
 ];
 const shoppingcart = [];
 
-function getNormalisedCategory(type){
+function getNormalisedCategory(type) {
   const normalised = type.toLowerCase();
-  if(normalised.startsWith("art")) {return "art";}
-  if(normalised.startsWith("plush")) {return "plush"}
+  if (normalised.startsWith("art")) {
+    return "art";
+  }
+  if (normalised.startsWith("plush")) {
+    return "plush";
+  }
   return normalised;
 }
 
@@ -239,29 +243,37 @@ buttons.forEach((button) =>
     let index = shoppingcart.length - 1; //data-item
     insertItem(index, result);
     totalOfCart(shoppingcart);
-  }));
-    
-const cart = document.querySelector(".cart"); //remove
-cart.addEventListener("click", function (event){
-  const removebutton = event.target.closest(".remove-btn")
-    if(!removebutton){return;}
-  const itemEl = removebutton.closest(".item")
-    if(!itemEl){return;}
-  const indexEl = Number(itemEl.getAttribute("data-item"));
-    if(Number.isNaN(indexEl) || indexEl < 0 || indexEl >= shoppingcart.length) {return;}
-    shoppingcart.splice(indexEl, 1);
-   renderCart();
-   
-function renderCart() {
-  cart.querySelectorAll(".item").forEach((el) => el.remove());
-  shoppingcart.forEach((item, index) => {
-    insertItem(index, item);
-  });
-  totalOfCart(shoppingcart);
-}
-})
+  }),
+);
 
-function insertItem(index, item) { //cart item
+const cart = document.querySelector(".cart"); //remove
+cart.addEventListener("click", function (event) {
+  const removebutton = event.target.closest(".remove-btn");
+  if (!removebutton) {
+    return;
+  }
+  const itemEl = removebutton.closest(".item");
+  if (!itemEl) {
+    return;
+  }
+  const indexEl = Number(itemEl.getAttribute("data-item"));
+  if (Number.isNaN(indexEl) || indexEl < 0 || indexEl >= shoppingcart.length) {
+    return;
+  }
+  shoppingcart.splice(indexEl, 1);
+  renderCart();
+
+  function renderCart() {
+    cart.querySelectorAll(".item").forEach((el) => el.remove());
+    shoppingcart.forEach((item, index) => {
+      insertItem(index, item);
+    });
+    totalOfCart(shoppingcart);
+  }
+});
+
+function insertItem(index, item) {
+  //cart item
   cart.insertAdjacentHTML(
     "beforeend",
     `<div class = "item" data-item="${index}"> 
@@ -271,19 +283,18 @@ function insertItem(index, item) { //cart item
   );
 }
 
-  const totalAmount = document.querySelector("#totalp"); //total
-function totalOfCart(cart){
+const totalAmount = document.querySelector("#totalp"); //total
+function totalOfCart(cart) {
   let total = 0;
-  for (let i = 0; i < cart.length; i++){
+  for (let i = 0; i < cart.length; i++) {
     total += cart[i].price;
   }
-    const roundedTotal = (Math.round(total*100)/100).toFixed(2);
+  const roundedTotal = (Math.round(total * 100) / 100).toFixed(2);
   if (totalAmount) {
     totalAmount.textContent = `Total: $${roundedTotal}`;
-   }
+  }
   return Number(roundedTotal);
 }
-
 
 const popcart = document.querySelector("#shop"); //hide and show cart
 popcart.addEventListener("click", function () {
@@ -301,17 +312,18 @@ function popCart() {
 const filterbtn = document.querySelectorAll(".fill-btn"); //filter items
 filterbtn.forEach((button) =>
   button.addEventListener("click", function (event) {
-   // const clickedBtn = event.currentTarget;
+    // const clickedBtn = event.currentTarget;
     const selectFilter = event.currentTarget.getAttribute("data-filter");
-    const cards = document.querySelectorAll(".container .card")
+    const cards = document.querySelectorAll(".card");
     console.log("selectFilter:", selectFilter);
-      cards.forEach((card) => {
-        const cardCat = card.getAttribute("data-item");
-    console.log("card:", card.getAttribute("data-item"), "category:", cardCat)
-        const shouldShow = selectFilter === "all" || cardCat === selectFilter;
-        card.style.display = shouldShow ? "" : "none";
-      });
-  })
-); 
-
-//issues : remvoe, total, filter
+    cards.forEach((card) => {
+      const cardCat = card.getAttribute("data-category");
+      console.log(cardCat, selectFilter);
+      if (cardCat !== selectFilter) {
+        card.style.display = "none";
+      } else {
+        card.style.display = "flex";
+      }
+    });
+  }),
+);
