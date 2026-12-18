@@ -315,14 +315,12 @@ filterbtn.forEach((button) =>
     // const clickedBtn = event.currentTarget;
     const selectFilter = event.currentTarget.getAttribute("data-filter");
     const cards = document.querySelectorAll(".card");
-    console.log("selectFilter:", selectFilter);
     cards.forEach((card) => {
       const cardCat = card.getAttribute("data-category");
-      console.log(cardCat, selectFilter);
-      if (cardCat !== selectFilter) {
-        card.style.display = "none";
-      } else {
+      if (cardCat === selectFilter || selectFilter === "all") {
         card.style.display = "flex";
+      } else {
+        card.style.display = "none";
       }
     });
   }),
